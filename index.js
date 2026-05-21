@@ -10,7 +10,7 @@ connectDB();
 const app = express();
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
-  : ["http://localhost:3000", "http://localhost:5173"];
+  : ["http://localhost:3000", "http://localhost:5173","https://caterers-wale-seven.vercel.app"];
 
 app.use(
   cors({
@@ -51,6 +51,7 @@ app.listen(PORT, () => {
   console.log(`   ➜ Local:   http://localhost:${PORT}`);
   console.log(`   ➜ Health:  http://localhost:${PORT}/health`);
   console.log(`   ➜ API:     http://localhost:${PORT}/api/caterers`);
+  console.log(`   ➜ Env:     ${process.env.NODE_ENV || "development"}\n`);
   console.log(`   ➜ Env:     ${process.env.NODE_ENV || "development"}\n`);
 });
 
