@@ -58,7 +58,6 @@ app.listen(PORT, () => {
   console.log(`   ➜ Health:  http://localhost:${PORT}/health`);
   console.log(`   ➜ API:     http://localhost:${PORT}/api/caterers`);
   console.log(`   ➜ Env:     ${process.env.NODE_ENV || "development"}\n`);
-  console.log(`   ➜ Env:     ${process.env.NODE_ENV || "development"}\n`);
 });
 
 process.on("SIGTERM", () => {
