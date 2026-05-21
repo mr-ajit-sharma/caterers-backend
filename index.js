@@ -40,6 +40,12 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/caterers", catererRoutes);
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "API is running successfully",
+  });
+});
 app.use(notFound);
 
 app.use(errorHandler);
