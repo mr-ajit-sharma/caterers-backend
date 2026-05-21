@@ -19,7 +19,10 @@ const catererSchema = new mongoose.Schema(
     pricePerPlate: {
       type: Number,
       required: [true, "Price per plate is required"],
-      min: [0, "Price per plate cannot be negative"],
+      validate: {
+        validator: (value) => typeof value === "number" && value > 0,
+        message: "Price per plate must be a positive number",
+      },
     },
 
     cuisines: {
@@ -34,8 +37,10 @@ const catererSchema = new mongoose.Schema(
     rating: {
       type: Number,
       required: [true, "Rating is required"],
-      min: [1, "Rating must be at least 1"],
-      max: [5, "Rating cannot exceed 5"],
+      validate: {
+        validator: (value) => typeof value === "number" && value >= 0 && value <= 5,
+        message: "Rating must be a number between 0 and 5",
+      },
     },
   },
   {

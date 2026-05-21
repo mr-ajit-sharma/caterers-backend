@@ -13,10 +13,10 @@ const validateCaterer = (req, res, next) => {
 
   if (pricePerPlate === undefined || pricePerPlate === null) {
     errors.push("'pricePerPlate' is required");
-  } else if (typeof pricePerPlate !== "number" || isNaN(pricePerPlate)) {
-    errors.push("'pricePerPlate' must be a number");
-  } else if (pricePerPlate < 0) {
-    errors.push("'pricePerPlate' cannot be negative");
+  } else if (typeof pricePerPlate !== "number" || Number.isNaN(pricePerPlate)) {
+    errors.push("'pricePerPlate' must be a positive number");
+  } else if (pricePerPlate <= 0) {
+    errors.push("'pricePerPlate' must be a positive number");
   }
 
   if (!cuisines) {
@@ -31,16 +31,15 @@ const validateCaterer = (req, res, next) => {
 
   if (rating === undefined || rating === null) {
     errors.push("'rating' is required");
-  } else if (typeof rating !== "number" || isNaN(rating)) {
-    errors.push("'rating' must be a number");
-  } else if (rating < 1 || rating > 5) {
-    errors.push("'rating' must be between 1 and 5 (inclusive)");
+  } else if (typeof rating !== "number" || Number.isNaN(rating)) {
+    errors.push("'rating' must be a number between 0 and 5");
+  } else if (rating < 0 || rating > 5) {
+    errors.push("'rating' must be a number between 0 and 5");
   }
 
   if (errors.length > 0) {
-    return res.status(422).json({
-      success: false,
-      message: "Validation failed",
+    return res.status(400).json({
+      message: errors[0],
       errors,
     });
   }
